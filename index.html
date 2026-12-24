@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Đang mở</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.6 system-ui,sans-serif;color:#1f2933;background:#f6f7f8;text-align:center;padding:0 20px}a{color:inherit}</style></head>
+<body><p id="t">Đang mở trang xem…</p>
+<script>
+const t = document.getElementById('t');
+fetch('link.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(d => {
+  if (!/^https:\/\/[a-z0-9.-]+$/.test(d.link || '')) throw 0;
+  const a = document.createElement('a'); a.href = d.link + '/' + location.hash; a.textContent = 'bấm vào đây';
+  t.replaceChildren('Nếu trang không tự mở, ', a, '.');
+  location.replace(a.href);
+}).catch(() => { t.textContent = 'Trang xem đang tạm tắt. Thử lại sau ít phút.'; });
+</script></body></html>
